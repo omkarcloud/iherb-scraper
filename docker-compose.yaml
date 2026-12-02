@@ -1,0 +1,12 @@
+services:
+  iherb-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: leave this unset to go out from your own connection.
+      # Running more than a few hundred calls? iHerb sits behind Cloudflare and
+      # PerimeterX and can challenge your IP. Set a datacenter proxy and keep going.
+      # - IHERB_PROXY=http://user:pass@host:port
